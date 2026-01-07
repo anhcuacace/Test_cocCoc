@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Podcast Demo</string>
+    <string name="title_podcast">Podcast</string>
+    <string name="title_podcasts">Podcasts</string>
+    <string name="title_detail">Chi tiết</string>
+
+    <string name="action_reload">Tải lại</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_load_more">Tải thêm</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_download">Tải xuống</string>
+    <string name="action_play">Phát</string>
+    <string name="action_pause">Tạm dừng</string>
+    <string name="action_stop">Dừng</string>
+    <string name="title_now_playing">Now Playing</string>
+    <string name="tab_now_playing">Now Playing</string>
+    <string name="tab_content">Content</string>
+
+    <string name="label_category">Danh mục</string>
+    <string name="category_all">Tất cả</string>
+    <string name="audio_with_count">Audio: %1$d</string>
+    <string name="audio_none">Không có audio</string>
+    <string name="audio_default_title">Audio</string>
+    <string name="section_content">Nội dung</string>
+    <string name="section_audio">Audio</string>
+    <string name="detail_category_date">%1$s • %2$s</string>
+
+    <string name="state_empty">Không có dữ liệu</string>
+    <string name="state_loading">Đang tải...</string>
+    <string name="state_loading_detail">Đang tải chi tiết...</string>
+    <string name="state_loading_content">Đang tải nội dung...</string>
+    <string name="state_content_empty">Chưa có nội dung</string>
+    <string name="state_audio_unavailable">Chưa có audio</string>
+    <string name="label_time_start_placeholder">00:00</string>
+    <string name="label_time_end_placeholder">--:--</string>
+    <string name="download_manager_unavailable">DownloadManager không khả dụng</string>
+    <string name="default_audio_filename">podcast</string>
+    <string name="default_audio_title">Podcast audio</string>
+    <string name="downloading">Đang tải xuống...</string>
+    <string name="download_failed">Không thể tải audio</string>
+    <string name="audio_playback_failed">Không thể phát audio</string>
+    <string name="notification_channel_name">Phát podcast</string>
+    <string name="notification_channel_description">Điều khiển phát audio và thông báo</string>
+
+    <string name="error_no_network">Không có kết nối internet</string>
+    <string name="error_timeout">Kết nối hết thời gian</string>
+    <string name="error_server">Máy chủ đang bận, thử lại sau</string>
+    <string name="error_not_found">Không tìm thấy dữ liệu</string>
+    <string name="error_cache_miss">Không có dữ liệu ngoại tuyến</string>
+    <string name="error_parsing">Dữ liệu không hợp lệ</string>
+    <string name="error_generic">Đã xảy ra lỗi</string>
+
+    <string name="label_search">Search</string>
+    <string name="title_trending">Trending</string>
+    <string name="tab_discover">Discover</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_profile">Profile</string>
+    <string name="message_feature_coming_soon">Chức năng sẽ được cập nhật sau</string>
+    <string name="label_publisher">VnExpress</string>
+</resources>
