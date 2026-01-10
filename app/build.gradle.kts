@@ -35,7 +35,7 @@ android {
         create("release") {
             val storeFilePath = keystoreProperties.getProperty("storeFile")
             if (!storeFilePath.isNullOrBlank()) {
-                storeFile = file(storeFilePath)
+                storeFile = rootProject.file(storeFilePath)
             }
             storePassword = keystoreProperties.getProperty("storePassword")
             keyAlias = keystoreProperties.getProperty("keyAlias")
@@ -60,14 +60,22 @@ android {
     }
 
     productFlavors {
+        create("sample") {
+            dimension = "env"
+            versionNameSuffix = "-sample"
+            buildConfigField("String", "BASE_URL", "\"http://localhost:8080\"")
+            buildConfigField("Boolean", "USE_ASSET_DATA", "true")
+        }
         create("dev") {
             dimension = "env"
             versionNameSuffix = "-dev"
             buildConfigField("String", "BASE_URL", "\"$devBaseUrl\"")
+            buildConfigField("Boolean", "USE_ASSET_DATA", "false")
         }
         create("prod") {
             dimension = "env"
             buildConfigField("String", "BASE_URL", "\"$prodBaseUrl\"")
+            buildConfigField("Boolean", "USE_ASSET_DATA", "false")
         }
     }
 

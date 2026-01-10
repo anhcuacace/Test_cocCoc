@@ -5,9 +5,9 @@ import com.tunanh.podcast.core.AppResult
 import com.tunanh.podcast.data.local.PodcastLocalDataSource
 import com.tunanh.podcast.data.remote.http.NetworkError
 import com.tunanh.podcast.data.remote.podcast.AudioDto
+import com.tunanh.podcast.data.remote.podcast.PodcastDataSource
 import com.tunanh.podcast.data.remote.podcast.PodcastDetailDto
 import com.tunanh.podcast.data.remote.podcast.PodcastListResponse
-import com.tunanh.podcast.data.remote.podcast.PodcastRemoteDataSource
 import com.tunanh.podcast.data.remote.podcast.PodcastSummaryDto
 import com.tunanh.podcast.data.remote.podcast.RemoteResult
 import com.tunanh.podcast.domain.model.AppError
@@ -21,7 +21,7 @@ import com.tunanh.podcast.domain.model.idOrNull
 import com.tunanh.podcast.domain.repo.PodcastRepository
 
 class PodcastRepositoryImpl(
-    private val remoteDataSource: PodcastRemoteDataSource,
+    private val remoteDataSource: PodcastDataSource,
     private val localDataSource: PodcastLocalDataSource
 ) : PodcastRepository {
     override suspend fun getPodcasts(

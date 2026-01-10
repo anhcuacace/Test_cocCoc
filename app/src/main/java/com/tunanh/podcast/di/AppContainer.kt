@@ -8,9 +8,11 @@ import com.tunanh.podcast.core.audio.ServiceAudioPlayer
 import com.tunanh.podcast.core.imageloading.DefaultImageLoader
 import com.tunanh.podcast.core.imageloading.ImageLoader
 import com.tunanh.podcast.data.local.PodcastLocalDataSource
+import com.tunanh.podcast.data.local.asset.PodcastAssetDataSource
 import com.tunanh.podcast.data.local.db.PodcastDatabaseHelper
 import com.tunanh.podcast.data.remote.http.HttpUrlConnectionClient
 import com.tunanh.podcast.data.remote.podcast.PodcastApi
+import com.tunanh.podcast.data.remote.podcast.PodcastDataSource
 import com.tunanh.podcast.data.remote.podcast.PodcastJsonParser
 import com.tunanh.podcast.data.remote.podcast.PodcastRemoteDataSource
 import com.tunanh.podcast.data.repo.PodcastRepositoryImpl
@@ -31,6 +33,12 @@ class AppContainer(
     private val localDataSource: PodcastLocalDataSource by lazy {
         PodcastLocalDataSource(databaseHelper, ioDispatcher)
     }
-    private val remoteDataSource: PodcastRemoteDataSource by lazy { PodcastRemoteDataSource(podcastApi, jsonParser) }
-    val podcastRepository: PodcastRepository by lazy { PodcastRepositoryImpl(remoteDataSource, localDataSource) }
+    private val podcastDataSource: PodcastDataSource by lazy {
+        if (config.useAssetData) {
+            PodcastAssetDataSource(appContext, ioDispatcher)
+        } else {
+            PodcastRemoteDataSource(podcastApi, jsonParser)
+        }
+    }
+    val podcastRepository: PodcastRepository by lazy { PodcastRepositoryImpl(podcastDataSource, localDataSource) }
 }
